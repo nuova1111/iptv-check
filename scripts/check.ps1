@@ -129,6 +129,7 @@ $results = @($cands | ForEach-Object -ThrottleLimit $Throttle -Parallel {
   $res = ''
   $final = $it.Url
   $r = Get-Head $it.Url
+  $ms = $r.Ms
   if ($r.Code -eq 200 -or $r.Code -eq 206) {
     if ($r.Body -match '#EXTM3U') {
       if ($r.Body -match 'RESOLUTION=(\d+x\d+)') { $res = $Matches[1] }
@@ -147,6 +148,7 @@ $results = @($cands | ForEach-Object -ThrottleLimit $Throttle -Parallel {
         if ($child -ne '') {
           $final = Resolve-Ref $it.Url $child
           $r2 = Get-Head $final
+          $ms = $r.Ms + $r2.Ms
           if ($r2.Code -eq 200 -or $r2.Code -eq 206) {
             $ok = $true
             if ($r2.Body -match 'RESOLUTION=(\d+x\d+)') { $res = $Matches[1] }
@@ -163,10 +165,10 @@ $results = @($cands | ForEach-Object -ThrottleLimit $Throttle -Parallel {
   }
   [pscustomobject]@{
     Name = $it.Name; Group = $it.Group; Logo = $it.Logo; Src = $it.Src
-    Url = $final; Orig = $it.Url; Ok = $ok; Code = $r.Code; Res = $res; Ms = $r.Ms
+    Url = $final; Orig = $it.Url; Ok = $ok; Code = $r.Code; Res = $res; Ms = $ms
   }
 })
-$okItems = @($results | Where-Object { $_.Ok -eq $true })
+$okItems = @($results | Where-Object { $_.Ok -eq $true } | Sort-Object -Property Ms)
 Write-Host ('tested=' + $results.Count + '  playable=' + $okItems.Count)
 
 Write-Host '=== 3. build m3u ==='
@@ -233,6 +235,29 @@ foreach ($g in $order) {
 Write-M3U $curList (Join-Path $outDir 'curated.m3u')
 Write-Host ('curated channels: ' + $curList.Count)
 
+# fast: 只留 2000ms 内应答的源，同频道取最快一条
+$fastList = @()
+$fastSeen = New-Object 'System.Collections.Generic.HashSet[string]'
+foreach ($r0 in $okItems) {
+  if ($r0.Ms -gt 2000) { continue }
+  $n = Clean-Name $r0.Name
+  $g = Get-CuratedGroup $n $r0.Group
+  if (-not $g) { continue }
+  if (-not $fastSeen.Add($n)) { continue }
+  $fastList += [pscustomobject]@{ N = $n; G = $g; U = $r0.Url; Logo = $r0.Logo }
+}
+Write-M3U $fastList (Join-Path $outDir 'fast.m3u')
+Write-Host ('fast channels (<=2000ms): ' + $fastList.Count)
+
+$msAll = @($okItems | ForEach-Object { [int]$_.Ms } | Sort-Object)
+$p50 = 0
+$p90 = 0
+if ($msAll.Count -gt 0) {
+  $p50 = $msAll[[int]($msAll.Count * 0.5)]
+  $p90 = $msAll[[int]($msAll.Count * 0.9)]
+}
+Write-Host ('latency p50=' + $p50 + 'ms  p90=' + $p90 + 'ms')
+
 Write-Host '=== 4. summary ==='
 $now = (Get-Date).ToUniversalTime().ToString('yyyy-MM-dd HH:mm') + ' UTC'
 $sb2 = New-Object System.Text.StringBuilder
@@ -243,6 +268,8 @@ $sb2 = New-Object System.Text.StringBuilder
 [void]$sb2.AppendLine('- playable: ' + $okItems.Count)
 [void]$sb2.AppendLine('- all.m3u channels: ' + $allList.Count)
 [void]$sb2.AppendLine('- curated.m3u channels: ' + $curList.Count)
+[void]$sb2.AppendLine('- fast.m3u channels (<=2000ms): ' + $fastList.Count)
+[void]$sb2.AppendLine('- latency of playable sources: p50 ' + $p50 + ' ms / p90 ' + $p90 + ' ms')
 [void]$sb2.AppendLine('')
 [void]$sb2.AppendLine('| source | parsed | new urls | playable |')
 [void]$sb2.AppendLine('| --- | --- | --- | --- |')
@@ -254,6 +281,7 @@ foreach ($s in $sources) {
 [void]$sb2.AppendLine('')
 [void]$sb2.AppendLine('Subscription (APTV / Kodi IPTV Simple Client):')
 [void]$sb2.AppendLine('')
+[void]$sb2.AppendLine('    https://raw.githubusercontent.com/nuova1111/iptv-check/main/output/fast.m3u')
 [void]$sb2.AppendLine('    https://raw.githubusercontent.com/nuova1111/iptv-check/main/output/curated.m3u')
 [void]$sb2.AppendLine('    https://raw.githubusercontent.com/nuova1111/iptv-check/main/output/all.m3u')
 [IO.File]::WriteAllText((Join-Path $outDir 'summary.md'), $sb2.ToString(), (New-Object System.Text.UTF8Encoding($false)))
