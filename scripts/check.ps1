@@ -183,8 +183,8 @@ function Get-CuratedGroup([string]$name, [string]$group) {
   $s = $name + ' ' + $group
   if ($s -match 'CCTV|cctv|央视|中央电视') { return '央视' }
   if ($s -match '卫视') { return '卫视' }
-  if ($s -match '香港|澳门|港澳|凤凰|翡翠|明珠|TVB|无线|ViuTV|HOY|Now|澳视|莲花|港台') { return '港澳' }
-  if ($s -match '台湾|中天|民视|东森|三立|台视|中视|华视|公视|非凡|年代|纬来|TVBS|八大|龙华|靖天|寰宇|高点|大爱') { return '台湾' }
+  if ($s -match '台湾|台灣|中天|民視|民视|東森|东森|三立|台視|台视|中視|中视|華視|华视|公視|公视|非凡|年代|緯來|纬来|TVBS|八大|龍華|龙华|靖天|寰宇|高點|高点|大愛|大爱|鏡電視|镜电视|好消息|華藏|新唐人|希望之聲|中廣') { return '台湾' }
+  if ($s -match '香港|澳门|澳門|港澳|凤凰|鳳凰|翡翠|明珠|TVB|无綫|無綫|无线|ViuTV|HOY|Now|澳视|澳視|莲花|蓮花|港台|有線|有线|大公文匯|RTHK|港台電視') { return '港澳' }
   if ($s -match 'CNN|BBC|NHK|KBS|ABC|CBS|NBC|FOX|Sky News|Al Jazeera|DW|France 24|Bloomberg|CNBC|Discovery|National Geographic|CNA|Channel NewsAsia') { return '国际' }
   return ''
 }
