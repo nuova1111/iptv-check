@@ -1,21 +1,21 @@
 # IPTV check summary
 
-- run at: 2026-12-21 05:16 UTC
+- run at: 2026-12-21 05:32 UTC
 - candidates tested: 6854
-- playable: 3261
-- all.m3u channels: 3223
+- playable: 3241
+- all.m3u channels: 3203
 - curated.m3u channels: 271
 
 | source | parsed | new urls | playable |
 | --- | --- | --- | --- |
-| iptvorg-cn | 164 | 157 | 65 |
+| iptvorg-cn | 164 | 157 | 66 |
 | iptvorg-hk | 18 | 17 | 2 |
 | iptvorg-tw | 32 | 29 | 10 |
 | iptvorg-zho | 238 | 44 | 27 |
-| iptvorg-news | 1092 | 1058 | 787 |
-| vbskycn | 330 | 328 | 191 |
-| guovin | 1619 | 1309 | 357 |
-| ccsh | 5241 | 3724 | 1819 |
+| iptvorg-news | 1092 | 1058 | 788 |
+| vbskycn | 330 | 328 | 192 |
+| guovin | 1619 | 1309 | 364 |
+| ccsh | 5241 | 3724 | 1789 |
 | yang1989 | 123 | 123 | 0 |
 | fanmingming | 82 | 65 | 3 |
 
