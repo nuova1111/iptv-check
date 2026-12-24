@@ -1,25 +1,25 @@
 # IPTV check summary
 
-- run at: 2026-12-23 02:03 UTC
-- candidates tested: 6848
-- playable: 3306
-- all.m3u channels: 3266
-- curated.m3u channels: 266
-- fast.m3u channels (<=2000ms): 266
-- latency of playable sources: p50 559 ms / p90 1463 ms
+- run at: 2026-12-24 02:23 UTC
+- candidates tested: 6833
+- playable: 3205
+- all.m3u channels: 3167
+- curated.m3u channels: 269
+- fast.m3u channels (<=2000ms): 256
+- latency of playable sources: p50 622 ms / p90 1858 ms
 
 | source | parsed | new urls | playable |
 | --- | --- | --- | --- |
-| iptvorg-cn | 165 | 158 | 70 |
-| iptvorg-hk | 18 | 17 | 2 |
+| iptvorg-cn | 165 | 158 | 67 |
+| iptvorg-hk | 18 | 17 | 1 |
 | iptvorg-tw | 32 | 29 | 10 |
-| iptvorg-zho | 239 | 44 | 26 |
-| iptvorg-news | 1091 | 1056 | 795 |
-| vbskycn | 325 | 323 | 232 |
-| guovin | 1619 | 1310 | 366 |
-| ccsh | 5239 | 3724 | 1803 |
+| iptvorg-zho | 238 | 43 | 26 |
+| iptvorg-news | 1088 | 1054 | 787 |
+| vbskycn | 302 | 300 | 176 |
+| guovin | 1619 | 1315 | 367 |
+| ccsh | 5236 | 3729 | 1768 |
 | yang1989 | 123 | 123 | 0 |
-| fanmingming | 82 | 64 | 2 |
+| fanmingming | 82 | 65 | 3 |
 
 Subscription (APTV / Kodi IPTV Simple Client):
 
