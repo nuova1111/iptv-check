@@ -1,23 +1,23 @@
 # IPTV check summary
 
-- run at: 2026-12-31 02:19 UTC
-- candidates tested: 6731
-- playable: 3321
-- all.m3u channels: 3242
-- curated.m3u channels: 257
+- run at: 2027-01-01 02:35 UTC
+- candidates tested: 6447
+- playable: 3216
+- all.m3u channels: 3166
+- curated.m3u channels: 260
 - fast.m3u channels (<=2000ms): 252
-- latency of playable sources: p50 553 ms / p90 1646 ms
+- latency of playable sources: p50 517 ms / p90 2008 ms
 
 | source | parsed | new urls | playable |
 | --- | --- | --- | --- |
-| iptvorg-cn | 167 | 160 | 66 |
+| iptvorg-cn | 167 | 160 | 67 |
 | iptvorg-hk | 26 | 25 | 2 |
-| iptvorg-tw | 37 | 34 | 12 |
-| iptvorg-zho | 253 | 45 | 25 |
-| iptvorg-news | 1074 | 1036 | 774 |
-| vbskycn | 298 | 295 | 200 |
-| guovin | 1619 | 1332 | 399 |
-| ccsh | 4906 | 3619 | 1843 |
+| iptvorg-tw | 37 | 34 | 11 |
+| iptvorg-zho | 253 | 45 | 24 |
+| iptvorg-news | 1075 | 1037 | 785 |
+| vbskycn | 304 | 301 | 187 |
+| guovin | 1619 | 1325 | 385 |
+| ccsh | 4697 | 3335 | 1755 |
 | yang1989 | 123 | 123 | 0 |
 | fanmingming | 82 | 62 | 0 |
 
